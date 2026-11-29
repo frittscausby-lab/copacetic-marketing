@@ -72,10 +72,10 @@ IMG = {
 IMG.update(NEW_IMG)
 IMG.update({
     "sponsored": ("photo-1444653614773-995cb1ef9efa", "Adeolu Eletu", "adeolueletu", "Person in a suit reading a business newspaper"),
-    "newsletter": ("photo-1486312338219-ce68d2c6f44d", "Glenn Carstens-Peters", "glenncarstenspeters", "Person typing on a laptop"),
-    "video": ("photo-1497015289639-54688650d173", "Sam McGhee", "sammcghee", "Cinema camera set up for an interview"),
-    "mics": ("photo-1555201441-7b166836415d", "Rob Sarmiento", "robsarm", "Row of microphones ready for a statement"),
-    "webdesk": ("photo-1487338875411-8880f74114a2", "Tran Mau Tri Tam", "tranmautritam", "Designer desk with two monitors"),
+    "newsletter": ("photo-1600859343572-66cdee7b09a3", "Brett Jordan", "brett_jordan", "Smartphone screen showing app icons"),
+    "video": ("photo-1612544409025-e1f6a56c1152", "Brands&amp;People", "brandsandpeople", "Film crew working on a soundstage with lights and cameras"),
+    "mics": ("photo-1631220706319-657942774d02", "Allie Reefer", "thepghtraveler", "Microphone on a stand in a theater"),
+    "webdesk": ("photo-1522199755839-a2bacb67c546", "Anete Lūsiņa", "anete_lusina", "Laptop on a table beside a cup of coffee"),
 })
 UTM = "utm_source=copacetic_marketing&utm_medium=referral"
 

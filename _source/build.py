@@ -317,7 +317,7 @@ SERVICES = figure("arch", 1600, 700, True) + '''
 
   <div class="svc" id="real-estate"><div><h3>Architectural property narratives and listing descriptions</h3></div><div>
     <p>Architectural narratives, listing descriptions, property stories and community lifestyle pages for neighborhoods and developments. Many houses have a resort-like backyard and ocean views. The story behind a home is often what earns coverage from media outlets. A home with a story becomes a resume builder for the agent, and a written narrative that honors the architecture keeps the agent's name tied to the property long after it sells. My article for Inman Real Estate News explains the approach:</p>
-    ''' + clip("I", "Inman Real Estate News", "June 5, 2026 &middot; Luxury listing marketing and storytelling &middot; By Fritts Causby", "https://www.inman.com/2026/06/05/luxury-listing-marketing-secrets-storytelling/") + '''
+    ''' + clip("I", "Inman Real Estate News", "June 5, 2026 &middot; Luxury listing marketing and storytelling &middot; By Fritts Causby", "https://frittscausby.com/luxury-listings-lead-with-the-story/") + '''
     ''' + clip("P", "The Pinnacle", "Ray Kappe House: An $11.5M Architectural Landmark", PIN + "/landmark-ray-kappe-house-up-for-sale.html") + '''
     ''' + clip("P", "The Pinnacle", "Villa Maggio: Frank Sinatra&rsquo;s Last Intact Estate", PIN + "/villa-maggio-frank-sinatra-last-intact-estate.html") + '''
     ''' + clip("P", "The Pinnacle", "Timeless John Lautner-Designed Home in Long Beach", PIN + "/timeless-john-lautner-designed-home-in-long-beach.html") + '''
@@ -470,7 +470,7 @@ ABOUT = '''
 
 <p class="eyebrow" style="margin-top:2.5rem">Published and covered in</p>
 <div class="creds">
-  <a href="https://www.inman.com/2026/06/05/luxury-listing-marketing-secrets-storytelling/">Inman Real Estate News</a>
+  <a href="https://frittscausby.com/luxury-listings-lead-with-the-story/">Inman Real Estate News</a>
   <a href="https://robbreport.com">Robb Report</a>
   <a href="https://www.mansionglobal.com">Mansion Global</a>
   <a href="https://www.wrightsvillebeachmagazine.com">Wrightsville Beach Magazine</a>

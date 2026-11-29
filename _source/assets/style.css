@@ -1214,3 +1214,17 @@ nav a { font-size: 0.74rem; }
   header .logo-text { font-size: 1.75rem; } .logo-mark { width: 2.8rem; height: 2.8rem; font-size: 1.6rem; }
   .logo-def { font-size: 0.82rem; } .mini-hero p { font-size: 1rem; }
 }
+
+/* ---------- Compact two-column dropdowns (Nov 29 2026) ---------- */
+@media (min-width: 961px) {
+  .dd-menu.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 560px; padding: 0.5rem; column-gap: 0.25rem; }
+  .dd-menu.cols li a, .dd-menu.cols li span { padding: 0.4rem 0.8rem; font-size: 0.8rem; line-height: 1.3; }
+  .dd-menu.cols li:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--border); margin-bottom: 0.3rem; }
+  .dd-menu.cols li:first-child a { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+  .dd-ind .dd-menu { left: auto; right: -1rem; }
+}
+@media (max-width: 960px) {
+  .dd-menu, .dd-menu.cols { display: none; }
+  .dd.open .dd-menu { display: block; }
+  .dd.open .caret { transform: rotate(180deg); display: inline-block; }
+}

@@ -27,6 +27,7 @@ MENU = [("press", "Press Releases"), ("ghost", "Ghostwriting"), ("c2c", "Confere
         ("ind-realestate", "Real Estate and Listing Writing"), (None, "Sponsored Content"), (None, "Newsletters"), ("monthly", "Monthly Content Subscription"),
         (None, "Video Scripts"), (None, "Reputation Management"), (None, "Website Building")]
 NAV = [("about", "About"), ("blog", "Blog")]
+TOG = 'onclick="if(window.innerWidth<=960){event.preventDefault();var d=this.parentNode;var o=d.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)}"'
 
 
 def depth(p):
@@ -122,10 +123,10 @@ def page(key, title, desc, top, main, here=None, og_image=None, schema=None):
     up = "../" * depth(here)
     canonical = f"{DOMAIN}/{here + '/' if here else ''}"
     on_svc = key in ("services", "press", "ghost", "c2c", "monthly")
-    nav = (f'<div class="dd"><a href="{link("services", here)}" class="dd-top"{" aria-current=page" if on_svc else ""} aria-haspopup="true">Services <span class="caret" aria-hidden="true">&#9662;</span></a>'
-           f'<ul class="dd-menu">{menu_items(key, here)}</ul></div>' +
-           f'<div class="dd"><a href="{link("industries", here)}" class="dd-top"{" aria-current=page" if key.startswith("ind") else ""} aria-haspopup="true">Industries <span class="caret" aria-hidden="true">&#9662;</span></a>'
-           f'<ul class="dd-menu">{menu_items(key, here, [("industries", "All industries")] + IND_MENU)}</ul></div>' +
+    nav = (f'<div class="dd"><a href="{link("services", here)}" class="dd-top"{" aria-current=page" if on_svc else ""} aria-haspopup="true" aria-expanded="false" {TOG}>Services <span class="caret" aria-hidden="true">&#9662;</span></a>'
+           f'<ul class="dd-menu cols">{menu_items(key, here, [("services", "All services")] + MENU)}</ul></div>' +
+           f'<div class="dd dd-ind"><a href="{link("industries", here)}" class="dd-top"{" aria-current=page" if key.startswith("ind") else ""} aria-haspopup="true" aria-expanded="false" {TOG}>Industries <span class="caret" aria-hidden="true">&#9662;</span></a>'
+           f'<ul class="dd-menu cols">{menu_items(key, here, [("industries", "All industries")] + IND_MENU)}</ul></div>' +
            "".join(f'<a href="{link(k, here)}"{" aria-current=page" if k == key else ""}>{lab}</a>' for k, lab in NAV))
     main = main.replace("@CONTACT@", contact_inline()).replace("@MAIL@", mail())
     for k in PAGES:

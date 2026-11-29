@@ -1228,3 +1228,7 @@ nav a { font-size: 0.74rem; }
   .dd.open .dd-menu { display: block; }
   .dd.open .caret { transform: rotate(180deg); display: inline-block; }
 }
+
+/* video script samples */
+.article-body p.shot { color: var(--text-secondary); margin: 0 0 0.35rem; font-size: 0.95rem; }
+.article-body p.line { margin: 0.6rem 0 0.9rem; }

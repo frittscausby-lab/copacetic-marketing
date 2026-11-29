@@ -1,0 +1,313 @@
+[
+ {
+  "key": "sponsored",
+  "slug": "sponsored-content",
+  "label": "Sponsored Content",
+  "img": "sponsored",
+  "title": "Sponsored Content Writing for Businesses and Publications | Copacetic Marketing",
+  "desc": "Sponsored articles that read like journalism, written to the guidelines of the publication where the client has purchased space.",
+  "h1": "Sponsored Content",
+  "sub": "Ads that read like articles provide more depth and value.",
+  "lead": "Newspapers, business journals and lifestyle magazines offer paid white space for sponsored articles. The space is expensive and the articles often do not take full advantage of the opportunity. Simply including a list of services or having AI generate an article from the website content risks losing the reader. Sponsored content only works when it reads like journalism, so articles should have a story about the people, the business and the problem it solves. From writing sponsored content for the Wilmington Business Journal for eight years, I learned how to create engaging, professional content for a variety of industries and target audiences.",
+  "included": [
+   [
+    "An interview",
+    "A conversation of about 30 minutes with the owner or the person closest to the story. The interview supplies the details, quotes and examples that make the article specific."
+   ],
+   [
+    "The article",
+    "A finished article written to the word count, style and labeling rules of the publication, with a headline and a short summary for the web version, if the publication allows it. Up to four edits are included."
+   ],
+   [
+    "Coordination with the publication",
+    "I can work directly with the advertising representative on deadlines, word counts and photo requirements, so after the client approves a draft the rest is handled."
+   ],
+   [
+    "A second life for the article",
+    "The article can be adapted for the website, newsletter or social media accounts of the client, if that is allowed by the agreement with the publication. This makes it possible for the investment to continue working long after the publication date."
+   ]
+  ],
+  "steps": [
+   "A short call covers the publication, the deadline and key points.",
+   "Information is gathered from interviews and research, then I create a draft.",
+   "The client reviews the draft, makes suggestions, or approves it.",
+   "I deliver the final article to the client or directly to the publication."
+  ],
+  "rules": "Sponsored articles must be clearly identified as paid content. The Federal Trade Commission expects advertising to be recognizable as advertising, and most publications add a label such as Sponsored or Paid Content. Claims in the article must be accurate and supportable, and licensed professionals may have additional advertising rules to follow.",
+  "samples": "The mortgage, HVAC and retirement community samples on this site were all written as sponsored content, including <a href=\"@smp-six-ways-bad-credit-can-ruin-your-life@\">Six Ways Bad Credit Can Ruin Your Life</a>, <a href=\"@smp-how-to-reduce-indoor-allergens@\">How to Reduce Indoor Allergens</a> and <a href=\"@smp-garden-club-and-hobby-shop@\">Garden Club and Hobby Shop Make a Retirement Community Unique</a>.",
+  "faq": [
+   [
+    "Who places the ad?",
+    "The client buys the space directly from the publication. I write the article and coordinate with the publication on the details."
+   ],
+   [
+    "Can the article also run on our website?",
+    "Probably, but some publications ask for a waiting period or a credit line. I check the agreement before the article is reused."
+   ]
+  ],
+  "cta": [
+   "To discuss a sponsored article",
+   "Share the publication, the deadline and the space purchased. I will get back to you quickly with a quote."
+  ],
+  "prices": [
+   [
+    "Sponsored article",
+    "Starting at $250",
+    "Interview, article and up to four edits."
+   ]
+  ]
+ },
+ {
+  "key": "newsletters",
+  "slug": "newsletters",
+  "label": "Newsletters",
+  "img": "newsletter",
+  "title": "Email Newsletter Writing, Distribution and Management | Copacetic Marketing",
+  "desc": "Email newsletters written, designed and sent on a regular schedule, with list management and a short report on results.",
+  "h1": "Newsletter Writing and Management",
+  "sub": "A regular newsletter keeps the business top of mind. I handle every step from the first draft to distribution.",
+  "lead": "An email newsletter is one of the few marketing tools that is fully controlled by the business. No algorithm decides who sees it and the list belongs to the business. Consistency is an obstacle for many businesses. A monthly newsletter builds familiarity and referrals; sporadic publishing does not help the business as much. Significantly, newsletters are one of the cheapest, most effective forms of marketing available to businesses. To help clients stay in touch with their customers and build trust with the people who matter, I write, design and send newsletters on a schedule. I publish The Pinnacle as an email newsletter, so I know the platforms and the routine from the inside.",
+  "included": [
+   [
+    "Writing",
+    "Articles, market updates, announcements and short features written for the audience of the client, with subject lines that earn the open."
+   ],
+   [
+    "Design and setup",
+    "A clean template that matches the brand, set up on Beehiiv, Mailchimp, Constant Contact or the platform that is preferred by the client."
+   ],
+   [
+    "List management",
+    "Importing and organizing contacts, removing bounced addresses and keeping the list compliant with email rules."
+   ],
+   [
+    "Sending and reporting",
+    "Scheduled sends on a regular calendar and a short monthly report on opens, clicks and new subscribers."
+   ]
+  ],
+  "steps": [
+   "A short call covers the audience, frequency and topics.",
+   "I set up a template and the email list, or review existing contacts and emails.",
+   "Each issue is drafted and sent for approval a few days before the send date.",
+   "I schedule the send and report on the results."
+  ],
+  "rules": "Commercial email in the United States must follow the CAN-SPAM Act: every message needs a working unsubscribe link, a valid physical mailing address and an honest subject line. Contacts should have given permission to receive the newsletter. Licensed professionals, such as real estate agents, loan officers and attorneys, may also need license or disclosure information in each issue.",
+  "samples": "The <a href=\"https://thepinnacle.ink\">Pinnacle newsletter</a> is a working sample. Loan officers, real estate agents and HVAC companies that want ready-made articles can also look at the <a href=\"@monthly@\">Monthly Content Subscription</a>.",
+  "faq": [
+   [
+    "Can you work with our existing newsletter platform?",
+    "Yes. I work with most major platforms and can also move a list to a new one."
+   ],
+   [
+    "How often should a newsletter go out?",
+    "Monthly suits most small businesses. A steady monthly schedule usually does more than an occasional burst of weekly issues."
+   ]
+  ],
+  "cta": [
+   "To start a newsletter",
+   "Tell me about the audience and how often you want to reach them, and I will suggest a format, a schedule and a list of topics that are relevant to your industry."
+  ],
+  "prices": [
+   [
+    "Setup",
+    "Starting at $250",
+    "Template, platform and list setup, one time."
+   ],
+   [
+    "Monthly newsletter",
+    "Starting at $300 per issue",
+    "Writing, design, sending and a short report."
+   ]
+  ]
+ },
+ {
+  "key": "videoscripts",
+  "slug": "video-scripts",
+  "label": "Video Scripts",
+  "img": "video",
+  "title": "Video Scripts for Relocation, Recruiting, Property and Brand Videos | Copacetic Marketing",
+  "desc": "Scripts for relocation and recruiting videos, property tours, neighborhood features and brand videos, with shot lists and on-camera dialogue.",
+  "h1": "Video Scripts",
+  "sub": "A finished script shortens the shoot, keeps the message on point and gives the editor a clear plan.",
+  "lead": "Video requires a significant investment of capital and time. If the crew arrives without a plan, the return on investment drops substantially. A script settles the message, the shots and the words before anyone picks up a camera. I write engaging, conversational scripts with a clear message, natural dialogue and a shot list that tells the videographer what to capture for each section.",
+  "included": [
+   [
+    "Relocation and recruiting videos",
+    "Employers recruiting from other regions need to sell the area as well as the job. I wrote a series of relocation videos for a large healthcare employer and a real estate brokerage, covering more than a dozen communities across Southern California. Each script introduced the lifestyle, the neighborhoods and the attractions of the area, with two agents as on-camera hosts. Hospitals, universities, tech companies and other large employers can use the same approach."
+   ],
+   [
+    "Property tours and neighborhood features",
+    "Scripts for listing videos and community features that highlight the architecture, lifestyle and details people remember."
+   ],
+   [
+    "Brand and social videos",
+    "Short scripts for company introductions, service explainers and social clips, written to the length and format of each platform."
+   ]
+  ],
+  "steps": [
+   "A short call covers the purpose of the video, the audience, the length and the hosts or narrator.",
+   "I research the subject and draft the script, with the shot list and B-roll ideas for each section.",
+   "The client reviews the draft. Up to four edits are provided.",
+   "I deliver a final script that is ready for the shoot and the edit."
+  ],
+  "rules": "Videos that promote real estate must follow the same advertising rules as other listing materials, including brokerage identification and fair housing guidelines. Music, footage and images must be properly licensed, and anyone who appears on camera should sign a release.",
+  "samples": "Three scripts from the relocation series, with the names of the hosts, the brokerage and the employer removed: <a href=\"@smp-relocation-video-script-coachella-valley@\">The Coachella Valley</a>, <a href=\"@smp-relocation-video-script-south-bay@\">The South Bay</a> and <a href=\"@smp-relocation-video-script-west-hollywood@\">West Hollywood</a>.",
+  "faq": [
+   [
+    "Do you film the video?",
+    "No. I write the script and shot list, and the client or a videographer handles the filming. If you need a videographer in your area, I will research who is available and contract with them for an additional price."
+   ],
+   [
+    "How long should a video be?",
+    "It depends on where it will be shown. A relocation video can run several minutes, while a social clip works best in under a minute."
+   ]
+  ],
+  "cta": [
+   "To plan a video",
+   "Video is a rapidly expanding form of content that reaches people who are averse to reading. If you’re ready to get started, share the purpose, audience and length. I’ll get back to you quickly with an approach and a price."
+  ],
+  "prices": [
+   [
+    "Single script",
+    "Starting at $350",
+    "Script, shot list and up to four edits."
+   ],
+   [
+    "Series of three or more",
+    "Starting at $300 per script",
+    "For relocation, recruiting or neighborhood series."
+   ]
+  ]
+ },
+ {
+  "key": "reputation",
+  "slug": "reputation-management",
+  "label": "Reputation Management",
+  "img": "mics",
+  "title": "Reputation Management and Crisis Readiness Plans | Copacetic Marketing",
+  "desc": "Crisis readiness plans, holding statements and ongoing attention to how a business is described online, written before the questions arrive.",
+  "h1": "Reputation Management and Crisis Readiness",
+  "sub": "Be ready before the story breaks.",
+  "lead": "Most crises show up unannounced. A reporter notices a post or an unfortunate event and within an hour the story has a life of its own. Many organizations face a crisis at one point or another. Managing that crisis is the key to survival. The management begins with a plan that mentions who will be responsible for presenting a message and an outline for what that message should contain. To help clients prepare for emergencies and avoid reputational damage, I create the content and assist with the development of crisis management plans.",
+  "included": [
+   [
+    "A first-hour response plan",
+    "Every plan is organized around five questions. Are the people involved safe? Who is in charge and authorized to make decisions? What is known, what is unknown and what needs to be discovered? What should be said, first to employees and then to the public? Is the story spreading? The plan names the response team in advance, sets out who speaks for the business and keeps senior leadership in reserve until the facts are settled."
+   ],
+   [
+    "Prepared language",
+    "A holding statement that can go out within the first 30 minutes, plus templates for the specific risks the business faces. For a real estate brokerage, those risks might include an allegation against an agent, a fair housing complaint, a wire fraud attempt or a negative post that begins to travel."
+   ],
+   [
+    "Practice and a quick card",
+    "A short tabletop exercise lets the team walk through a realistic scenario once, find the gaps and fix them while the stakes are low. A one-page quick card lists who to call, what to say first and what to check."
+   ],
+   [
+    "Ongoing reputation care",
+    "Review response templates, refreshed business profiles and steady publication of accurate, positive content, such as press releases and articles, so the first page of search results reflects the business as it actually is."
+   ]
+  ],
+  "steps": [
+   "A conversation covers the business, the people involved and business risks.",
+   "I draft the plan, holding statement and templates.",
+   "The client and the attorney of the client review the plan.",
+   "We run a short tabletop exercise, and I deliver the final plan and the quick card."
+  ],
+  "rules": "I am not a law firm and do not give legal advice. Plans are written to be reviewed by counsel, and businesses without a relationship with an attorney who handles these matters should establish one first. Responses to online reviews should never reveal private client information, and some professions, such as health care, have strict privacy rules that limit what can be said publicly.",
+  "samples": "The first-hour approach follows established crisis communications practice, including the safety, command, assessment, action and monitoring elements described by the Public Relations Society of America. The plans, templates and language I produce are written fresh for each client.",
+  "faq": [
+   [
+    "Do you manage a crisis while it is happening?",
+    "No. I write the plan and the prepared language so the team of the client can act quickly. For a crisis already underway, a crisis communications firm and an attorney are the right first calls."
+   ],
+   [
+    "Can negative reviews be removed?",
+    "Only the platform can remove a review, and usually only when it violates the rules of the platform. A calm, professional reply and a steady flow of accurate, positive content are the most reliable remedies."
+   ]
+  ],
+  "cta": [
+   "To talk through a readiness plan",
+   "A short call is enough to outline what a plan would cover for your organization."
+  ],
+  "prices": [
+   [
+    "Readiness plan",
+    "Starting at $900",
+    "Plan, holding statement, templates, tabletop exercise and quick card."
+   ],
+   [
+    "Ongoing reputation care",
+    "Starting at $250 per month",
+    "Review responses, profile updates and steady positive content."
+   ]
+  ]
+ },
+ {
+  "key": "websites",
+  "slug": "website-building",
+  "label": "Website Building",
+  "img": "webdesk",
+  "title": "Website Design, Building and Management for Small Businesses | Copacetic Marketing",
+  "desc": "Focused, fast websites for small businesses, professionals and individual properties, with the writing included and ongoing management available.",
+  "h1": "Website Building and Management",
+  "sub": "A few clearly written pages that load quickly, explain the business and make contact easy.",
+  "lead": "A complicated website is not a requirement for many small businesses. As long as it looks professional, loads quickly, presents the information effectively and makes it easy to get in touch, the job is done. I design and build focused, straightforward websites for small businesses and professionals, with the content included. Three current examples are frittscausby.com, thepinnacle.ink and this site. I also work with WordPress and Wix if that is the platform preferred by the client.",
+  "included": [
+   [
+    "Business websites",
+    "A home page, a services page, an about page and a contact page, plus any pages the business needs, written and designed together so the message stays consistent."
+   ],
+   [
+    "Single-property websites",
+    "A dedicated website for an individual listing, with photos, the property narrative and the brokerage, license and fair housing information that advertising rules require. Sellers immediately recognize the value and effort behind a site built for their home."
+   ],
+   [
+    "Search setup",
+    "Page titles, descriptions, a sitemap and Google Search Console set up from the start, so search engines can find and understand every page."
+   ],
+   [
+    "Ongoing management",
+    "Monthly updates, new pages, news posts and a quick check that everything still works. Each site can include a news section that collects press releases, articles or any other content."
+   ]
+  ],
+  "steps": [
+   "A short call covers the goals of the site, the necessary pages and any existing domain or hosting.",
+   "I write the copy and build a draft site for review.",
+   "The client reviews the site and approves or edits it. Up to four rounds of edits are included, and more are available for an additional fee.",
+   "I launch the site, connect the domain and set up Google Search Console."
+  ],
+  "rules": "Websites for licensed professionals must include the information their regulators require, such as brokerage and license numbers for real estate or required disclaimers for law firms. Images and fonts must be properly licensed. A site should also be readable by people with disabilities, which means clear text, descriptive image labels and good color contrast.",
+  "samples": "Current examples: <a href=\"https://www.frittscausby.com\">frittscausby.com</a>, <a href=\"https://thepinnacle.ink\">thepinnacle.ink</a> and this site.",
+  "faq": [
+   [
+    "Who owns the website?",
+    "The client owns the domain, the content and the site files. I can host the site on an account in the name of the client from the start."
+   ],
+   [
+    "Can you update an existing website instead?",
+    "Yes. I can rewrite the pages, improve the search setup or move a site to a faster, less expensive host."
+   ]
+  ],
+  "cta": [
+   "To plan a website",
+   "Describe the business and the pages you have in mind, and I will reply with a plan and a price."
+  ],
+  "prices": [
+   [
+    "Small business website",
+    "Starting at $1,500",
+    "Up to five pages, with the writing included."
+   ],
+   [
+    "Single-property website",
+    "Starting at $450",
+    "One listing, with photos and the property narrative."
+   ],
+   [
+    "Monthly management",
+    "Starting at $100 per month",
+    "Updates, new posts and a monthly check."
+   ]
+  ]
+ }
+]

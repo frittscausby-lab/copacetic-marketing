@@ -22,10 +22,14 @@ PAGES.update({d["key"]: "industries/" + d["slug"] for d in INDUSTRIES})
 SAMPLES_ALL = json.load(open("samples.json"))
 PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SAMPLES_ALL})
 IND_MENU = [(d["key"], d["label"]) for d in INDUSTRIES]
+SVC_NEW = json.load(open("services_new.json"))
+SCRIPTS = json.load(open("scripts_new.json"))
+PAGES.update({d["key"]: d["slug"] for d in SVC_NEW})
+PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SCRIPTS})
 # Services menu: items with their own page link to it; the rest are listed without a link for now
 MENU = [("press", "Press Releases"), ("ghost", "Ghostwriting"), ("c2c", "Conference to Content"),
-        ("ind-realestate", "Real Estate and Listing Writing"), (None, "Sponsored Content"), (None, "Newsletters"), ("monthly", "Monthly Content Subscription"),
-        (None, "Video Scripts"), (None, "Reputation Management"), (None, "Website Building")]
+        ("ind-realestate", "Real Estate and Listing Writing"), ("sponsored", "Sponsored Content"), ("newsletters", "Newsletters"), ("monthly", "Monthly Content Subscription"),
+        ("videoscripts", "Video Scripts"), ("reputation", "Reputation Management"), ("websites", "Website Building")]
 NAV = [("about", "About"), ("blog", "Blog")]
 TOG = 'onclick="if(window.innerWidth<=960){event.preventDefault();var d=this.parentNode;var o=d.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)}"'
 
@@ -66,6 +70,13 @@ IMG = {
     "web": ("photo-1522542550221-31fd19575a2d", "Hal Gatewood", "halacious", "Sketches of website layouts"),
 }
 IMG.update(NEW_IMG)
+IMG.update({
+    "sponsored": ("photo-1444653614773-995cb1ef9efa", "Adeolu Eletu", "adeolueletu", "Person in a suit reading a business newspaper"),
+    "newsletter": ("photo-1486312338219-ce68d2c6f44d", "Glenn Carstens-Peters", "glenncarstenspeters", "Person typing on a laptop"),
+    "video": ("photo-1497015289639-54688650d173", "Sam McGhee", "sammcghee", "Cinema camera set up for an interview"),
+    "mics": ("photo-1555201441-7b166836415d", "Rob Sarmiento", "robsarm", "Row of microphones ready for a statement"),
+    "webdesk": ("photo-1487338875411-8880f74114a2", "Tran Mau Tri Tam", "tranmautritam", "Designer desk with two monitors"),
+})
 UTM = "utm_source=copacetic_marketing&utm_medium=referral"
 
 
@@ -122,7 +133,7 @@ def page(key, title, desc, top, main, here=None, og_image=None, schema=None):
     here = PAGES[key] if here is None else here
     up = "../" * depth(here)
     canonical = f"{DOMAIN}/{here + '/' if here else ''}"
-    on_svc = key in ("services", "press", "ghost", "c2c", "monthly")
+    on_svc = key in ("services", "press", "ghost", "c2c", "monthly", "sponsored", "newsletters", "videoscripts", "reputation", "websites") or key.startswith("smp-relocation")
     nav = (f'<div class="dd"><a href="{link("services", here)}" class="dd-top"{" aria-current=page" if on_svc else ""} aria-haspopup="true" aria-expanded="false" {TOG}>Services <span class="caret" aria-hidden="true">&#9662;</span></a>'
            f'<ul class="dd-menu cols">{menu_items(key, here, [("services", "All services")] + MENU)}</ul></div>' +
            f'<div class="dd dd-ind"><a href="{link("industries", here)}" class="dd-top"{" aria-current=page" if key.startswith("ind") else ""} aria-haspopup="true" aria-expanded="false" {TOG}>Industries <span class="caret" aria-hidden="true">&#9662;</span></a>'
@@ -214,8 +225,8 @@ HOME_SVC = [
     ("ghost", "q10", "Ghostwriting for real estate professionals", "Market updates, newsletters, agent bios, LinkedIn posts and area guides built on the insights and knowledge of the agent, leveraging the experience of a writer who has worked in real estate since 2005 in sales, marketing, administration and copywriting. Clients and prospects hear from the agent on a regular schedule, even in the busiest months."),
     ("c2c", "c2c", "Conference to Content", "The effort and planning that go into a conference are significant, so why should the content evaporate when the conference ends? I attend the client event, panel or conference in person, record the sessions for accuracy and write the articles, posts and summary pieces. A single conference can supply months of articles and posts."),
     (None, "arch", "Architectural property narratives and listing descriptions", "Architectural narratives, listing descriptions, property stories and community lifestyle pages for neighborhoods and developments. The story behind a home is often what earns coverage from media outlets, and a written narrative that honors the architecture keeps the agent&rsquo;s name tied to the property long after it sells."),
-    (None, "news", "Newsletter distribution and management", "A newsletter is a cost-effective means of connecting with customers. This service covers the writing, formatting, scheduling and distribution of newsletters on a regular cadence, with list management and basic reporting, on the platform the client prefers, including Mailchimp, Constant Contact and Beehiiv."),
-    (None, "web", "Website creation and management", "Focused, straightforward websites for small businesses and professionals: a few clearly written pages that load quickly, explain the business and make contact easy. The writing is included, and each site can carry a news section that collects the press releases and articles produced together."),
+    ("newsletters", "news", "Newsletter distribution and management", "A newsletter is a cost-effective means of connecting with customers. This service covers the writing, formatting, scheduling and distribution of newsletters on a regular cadence, with list management and basic reporting, on the platform the client prefers, including Mailchimp, Constant Contact and Beehiiv."),
+    ("websites", "web", "Website creation and management", "Focused, straightforward websites for small businesses and professionals: a few clearly written pages that load quickly, explain the business and make contact easy. The writing is included, and each site can carry a news section that collects the press releases and articles produced together."),
 ]
 
 
@@ -297,7 +308,8 @@ SERVICES = figure("arch", 1600, 700, True) + '''
     <p>Ongoing posts and articles for owners and subject matter experts who want a steady presence but do not have the time to write every post. Nothing is posted without the approval of the client. An optional add-on covers posting and engagement support, with each reply drafted for the approval of the client before posting.</p></div></div>
 
   <div class="svc" id="newsletters"><div><h3>Newsletter distribution and management</h3></div><div>
-    <p>A newsletter is a cost-effective means of connecting with customers. This service covers the writing, formatting, scheduling and distribution of newsletters on a regular cadence, with list management and basic reporting, on the platform the client prefers, including Mailchimp, Constant Contact and Beehiiv. The client approves each issue, and the writing, formatting and sending are handled.</p></div></div>
+    <p>A newsletter is a cost-effective means of connecting with customers. This service covers the writing, formatting, scheduling and distribution of newsletters on a regular cadence, with list management and basic reporting, on the platform the client prefers, including Mailchimp, Constant Contact and Beehiiv. The client approves each issue, and the writing, formatting and sending are handled.</p>
+    <p><a class="more" href="@newsletters@">Newsletter writing and management</a></p></div></div>
 
   <div class="svc" id="conference-to-content"><div><h3>Conference to Content</h3></div><div>
     <p>The effort and planning that go into a conference are significant, so why should the content evaporate when the conference ends? I attend the client event, panel or conference in person, record the sessions for accuracy and write the articles, posts and summary pieces. This is evergreen content that keeps working long after the event is over. A single conference can supply months of articles and posts, and every name, figure and quote is checked against the recording before publication.</p>
@@ -315,16 +327,20 @@ SERVICES = figure("arch", 1600, 700, True) + '''
     <p>A dedicated website for each listing can set an agent apart. It shows sellers the effort behind the marketing and can build positive word of mouth. Each site includes the brokerage, license and fair housing information that advertising rules require. Sellers immediately recognize the value, time and effort involved with building a website that is specifically for their home.</p></div></div>
 
   <div class="svc" id="video-scripts"><div><h3>Video scripts</h3></div><div>
-    <p>Scripts for property tours, neighborhood features, brand videos and social clips, tailored to the platform and length the client chooses. A finished script shortens the shoot and keeps the message on point.</p></div></div>
+    <p>Scripts for property tours, neighborhood features, brand videos and social clips, tailored to the platform and length the client chooses. A finished script shortens the shoot and keeps the message on point.</p>
+    <p><a class="more" href="@videoscripts@">Video scripts</a></p></div></div>
 
   <div class="svc" id="sponsored-content"><div><h3>Sponsored content</h3></div><div>
-    <p>Sponsored articles that describe the value and services of a business and read like journalism, written to the requirements of the publication where the client has purchased space. A business that has paid for the space deserves an article that readers will finish.</p></div></div>
+    <p>Sponsored articles that describe the value and services of a business and read like journalism, written to the requirements of the publication where the client has purchased space. A business that has paid for the space deserves an article that readers will finish.</p>
+    <p><a class="more" href="@sponsored@">Sponsored content</a></p></div></div>
 
   <div class="svc" id="reputation"><div><h3>Reputation management</h3></div><div>
-    <p>Calm, clear messaging when something goes wrong, and ongoing attention to how a business is described online. A prepared statement is ready before the questions arrive.</p></div></div>
+    <p>Calm, clear messaging when something goes wrong, and ongoing attention to how a business is described online. A prepared statement is ready before the questions arrive.</p>
+    <p><a class="more" href="@reputation@">Reputation management</a></p></div></div>
 
   <div class="svc" id="websites"><div><h3>Website creation and management</h3></div><div>
-    <p>I design and build focused, straightforward websites for small businesses and professionals: a few clearly written pages that load quickly, explain the business and make contact easy. I also work with WordPress and Wix where a client already uses one of them. Three current examples are <a href="''' + FC + '''">frittscausby.com</a>, <a href="https://thepinnacle.ink">thepinnacle.ink</a> and this site. The writing is included, and each site can carry a news section that collects the press releases and articles produced together.</p></div></div>
+    <p>I design and build focused, straightforward websites for small businesses and professionals: a few clearly written pages that load quickly, explain the business and make contact easy. I also work with WordPress and Wix where a client already uses one of them. Three current examples are <a href="''' + FC + '''">frittscausby.com</a>, <a href="https://thepinnacle.ink">thepinnacle.ink</a> and this site. The writing is included, and each site can carry a news section that collects the press releases and articles produced together.</p>
+    <p><a class="more" href="@websites@">Website building</a></p></div></div>
 </div>
 ''' + cta("Not sure which service fits?", "Describe the goal, and I will recommend an approach.")
 
@@ -598,6 +614,38 @@ def sample_body(ps):
     return "".join(out)
 
 
+
+def price_grid(prices):
+    return '<div class="price-grid">' + "".join(
+        f'<div class="price-card"><h3>{t}</h3><div class="price">{p}</div><p>{n}</p></div>' for t, p, n in prices) + "</div>"
+
+
+def service_main(d):
+    out = [figure(d["img"], 1600, 700, True), f'<p class="lead-in">{d["lead"]}</p>', "<h2>What is included</h2>", '<div class="svc-list">']
+    out += [f'<div class="svc"><div><h3>{h}</h3></div><p>{t}</p></div>' for h, t in d["included"]]
+    out += ["</div>", "<h2>How it works</h2>", '<ol class="steps">' + "".join(f"<li>{x}</li>" for x in d["steps"]) + "</ol>"]
+    out += ["<h2>Rules that apply</h2>", f'<p class="note">{d["rules"]}</p>']
+    out += ["<h2>Samples</h2>" if d["key"] != "reputation" else "<h2>Background</h2>", f'<p class="sample">{d["samples"]}</p>']
+    out += ["<h2>Pricing</h2>", price_grid(d["prices"])]
+    out += ["<h2>Questions</h2>", '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in d["faq"]) + "</div>"]
+    out.append(cta(d["cta"][0], d["cta"][1]))
+    return "\n".join(out)
+
+
+def script_body(ps):
+    out = []
+    for t in ps:
+        e = html.escape(t, quote=False)
+        m = re.match(r"^(Marge|Homer):\s*(.*)$", t)
+        if m:
+            out.append(f'<p class="line"><strong>{m.group(1)}:</strong> {html.escape(m.group(2), quote=False)}</p>')
+        elif t == "Introduction" or re.match(r"^\d\. ", t):
+            out.append(f"<h3>{e}</h3>")
+        else:
+            out.append(f'<p class="shot"><em>{e}</em></p>')
+    return "".join(out)
+
+
 MONTHLY_TOP = header_block("Monthly content", "A ready-to-send article every month", "For loan officers, real estate agents and HVAC companies.")
 MONTHLY = figure("news", 1600, 700, True) + '''
 <p class="lead-in">Most loan officers, real estate agents and HVAC companies know they should stay in touch with past clients and prospects, but few have time to write a newsletter every month. The monthly content service delivers one finished article each month, written for clients and ready to send under the name of the subscriber.</p>
@@ -633,6 +681,18 @@ for a in SAMPLES_ALL:
 write("monthly-content", page("monthly", "Monthly Newsletter Articles for Loan Officers, Agents and HVAC Companies | Copacetic Marketing",
                               "One ready-to-send article each month for the newsletter, blog and social media of a loan officer, real estate agent or HVAC company, exclusive to one subscriber per profession in each city.",
                               MONTHLY_TOP, MONTHLY, og_image="news"))
+
+for d in SVC_NEW:
+    write(PAGES[d["key"]], page(d["key"], d["title"], d["desc"], header_block("Services", d["h1"], d["sub"]), service_main(d), og_image=d["img"]))
+
+for a in SCRIPTS:
+    k = "smp-" + a["slug"]
+    body = f'<p class="lead-in"><em>{a["subtitle"]}</em></p>' + script_body(a["paras"])
+    body += ('<p class="note">A relocation video script written for a large employer and a real estate brokerage. The names of the hosts, the brokerage and the employer have been replaced.</p>'
+             '<p><a class="more" href="@videoscripts@">Video scripts</a></p>')
+    body += cta("To plan a video", "Share the purpose, the audience and the length, and I will reply with an approach and a price.")
+    write(PAGES[k], page(k, f'{a["title"]} | Sample | Copacetic Marketing', f'A writing sample: {a["title"]}.',
+                         header_block("Sample", a["title"], ""), body, og_image="video"))
 
 for d in INDUSTRIES:
     write(PAGES[d["key"]], page(d["key"], d["title"], d["desc"],

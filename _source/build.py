@@ -73,7 +73,7 @@ IMG.update(NEW_IMG)
 IMG.update({
     "sponsored": ("photo-1444653614773-995cb1ef9efa", "Adeolu Eletu", "adeolueletu", "Person in a suit reading a business newspaper"),
     "newsletter": ("photo-1600859343572-66cdee7b09a3", "Brett Jordan", "brett_jordan", "Smartphone screen showing app icons"),
-    "video": ("photo-1612544409025-e1f6a56c1152", "Brands&amp;People", "brandsandpeople", "Film crew working on a soundstage with lights and cameras"),
+    "video": ("photo-1612544409025-e1f6a56c1152", "Brands&People", "brandsandpeople", "Film crew working on a soundstage with lights and cameras"),
     "mics": ("photo-1631220706319-657942774d02", "Allie Reefer", "thepghtraveler", "Microphone on a stand in a theater"),
     "webdesk": ("photo-1522199755839-a2bacb67c546", "Anete Lūsiņa", "anete_lusina", "Laptop on a table beside a cup of coffee"),
 })

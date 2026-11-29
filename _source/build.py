@@ -605,7 +605,11 @@ def sample_body(ps):
             continue
         if ul:
             out.append("<ul>" + "".join(ul) + "</ul>"); ul = []
-        if len(t) < 60 and not t.endswith((".", ":", ",")) and not t[0].isdigit():
+        if t.startswith("### "):
+            out.append(f"<h3>{html.escape(t[4:], quote=False)}</h3>")
+        elif t.startswith("## "):
+            out.append(f"<h2>{html.escape(t[3:], quote=False)}</h2>")
+        elif len(t) < 60 and not t.endswith((".", ":", ",")) and not t[0].isdigit():
             out.append(f"<h3>{html.escape(t, quote=False)}</h3>")
         else:
             out.append(f"<p>{html.escape(t, quote=False)}</p>")
@@ -665,21 +669,21 @@ MONTHLY = figure("news", 1600, 700, True) + '''
   <div class="price-card"><h3>Monthly article</h3><div class="price">$99 per month</div><p>Three-month minimum.</p></div>
   <div class="price-card"><h3>Local market add-on</h3><div class="price">$50 per month</div><p>A custom paragraph on the local market in each article.</p></div>
 </div>
-<p class="sample">For a sense of the style, see <a href="@smp-six-ways-bad-credit-can-ruin-your-life@">Six Ways Bad Credit Can Ruin Your Life</a> for loan officers, and <a href="@smp-save-on-cooling-and-heating-with-zoned-hvac-systems@">Save on Cooling and Heating with Dual Zone HVAC Systems</a> for HVAC companies, and <a href="@smp-personal-umbrella-policies-a-shield-against-a-family-financial-crisis@">Personal Umbrella Policies a Shield against a Family Financial Crisis</a> for insurance agents.</p>
+<p class="sample">For a sense of the style, see <a href="@smp-six-ways-bad-credit-can-ruin-your-life@">Six Ways Bad Credit Can Ruin Your Life</a> for loan officers, <a href="@smp-save-on-cooling-and-heating-with-zoned-hvac-systems@">Save on Cooling and Heating with Dual Zone HVAC Systems</a> for HVAC companies, and <a href="@smp-personal-umbrella-policies-a-shield-against-a-family-financial-crisis@">Personal Umbrella Policies a Shield against a Family Financial Crisis</a> for insurance agents.</p>
 ''' + cta("Reserve your city", "Send the city and the newsletter platform you use, and I will confirm availability.", "Reserve your city")
 
 
 for a in SAMPLES_ALL:
     k = "smp-" + a["slug"]
-    back = _IND[a["back"]]
+    back_label = _IND[a["back"]]["h1"] if a["back"] in _IND else a.get("back_label", "Back")
     body = sample_body(a["paras"])
-    body += f'<p class="note">{a["note"]}</p><p><a class="more" href="@{a["back"]}@">{back["h1"]}</a></p>'
+    body += f'<p class="note">{a["note"]}</p><p><a class="more" href="@{a["back"]}@">{back_label}</a></p>'
     body += cta("To discuss a project", "Share the news, the audience and the timing, and I will reply with a scope and a price.")
     write(PAGES[k], page(k, f'{a["title"]} | Sample | Copacetic Marketing', f'A writing sample: {a["title"]}.',
                          header_block("Sample", a["title"], ""), body, og_image=a["img"]))
 
 write("monthly-content", page("monthly", "Monthly Newsletter Articles for Loan Officers, Agents, Insurance Agencies and HVAC Companies | Copacetic Marketing",
-                              "One ready-to-send article each month for the newsletter, blog and social media of a loan officer, real estate agent or HVAC company, exclusive to one subscriber per profession in each city.",
+                              "One ready-to-send article each month for the newsletter, blog and social media of a loan officer, real estate agent, insurance agent or HVAC company, exclusive to one subscriber per profession in each city.",
                               MONTHLY_TOP, MONTHLY, og_image="news"))
 
 for d in SVC_NEW:

@@ -8,7 +8,7 @@ OMNI = ("Larger projects can grow into omnichannel campaigns, with one story car
         "and every word is written and reviewed by a person.")
 
 NEW_IMG = {
-    "gallery1": ("photo-1569783721854-33a99b4c0bae", "Jessica Pamp", "yessijes", "Visitors looking at a painting in a gallery"),
+    "gallery1": ("photo-1640350168509-756f1ef84b37", "Aditya Candra", "aditkarya", "People looking at art on a gallery wall"),
     "dental": ("photo-1777331903190-341a3dd0441b", "Harold Hisona", "harold_angus", "Dentist talking with a patient in a modern dental office"),
     "cranes": ("photo-1575230167650-dce335edc7f4", "Artem Labunsky", "labunsky", "Tower cranes over a construction site"),
     "banquet": ("photo-1738160507907-74c3d65010ed", "Michael Guertin", "imik", "Guests seated at tables in a large banquet hall"),
@@ -167,7 +167,7 @@ INDUSTRIES = [
          included=['Exhibition press releases and outreach to arts editors and community calendars. Artist profiles and statements written from an interview, for gallery websites, wall text and catalogs. Opening invitations, collector newsletters and gallery blog posts are available as well, along with grant and sponsorship writing for nonprofit galleries and art centers. Up to four edits are included with each piece.' + " " + OMNI],
          service=('press', 'Press release services'),
          rules='Artists usually keep the copyright to their work, so images of artwork should be used only with the permission of the artist, with a photo credit where one is required. Several states, including California and New York, require specific disclosures when limited-edition prints are sold, and descriptions should make clear whether a work is an original or a reproduction. Sponsored articles must be labeled as paid content, and nonprofit art spaces that solicit donations may need to register with the state. Nothing on this page constitutes legal advice.',
-         samples=['<a href="@smp-landscapes-with-a-twist-jimmy-womble@">Landscapes with a Twist: Finding Beauty in the Modern Coastal Landscape</a>, an artist profile written for Wrightsville Beach Magazine', '<a href="@smp-why-having-a-studio-makes-sense@">Here’s Why Having a Studio Makes Sense</a>, a blog post ghostwritten for the owners of a regional arts center'],
+         samples=['<a href="@smp-landscapes-with-a-twist-jimmy-womble@">Landscapes with a Twist: Finding Beauty in the Modern Coastal Landscape</a>, an artist profile I wrote that was published in Wrightsville Beach Magazine', '<a href="@smp-why-having-a-studio-makes-sense@">Here’s Why Having a Studio Makes Sense</a>, a blog post ghostwritten for the owners of a regional arts center'],
          related=None),
     dict(key="ind-retirement", slug="retirement-communities", label="Retirement Communities",
          title="Press Releases and Content for Retirement Communities | Copacetic Marketing",

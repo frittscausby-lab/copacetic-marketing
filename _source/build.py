@@ -204,6 +204,7 @@ def page(key, title, desc, top, main, here=None, og_image=None, schema=None):
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="{mail()}">Contact</a>
+        <a href="https://www.linkedin.com/company/copaceticmarketing/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="{FC}">frittscausby.com</a><span class="desc">Freelance writing portfolio and published clips</span>
         <a href="https://thepinnacle.ink">The Pinnacle</a><span class="desc">Luxury real estate, financial markets and the aspirational lifestyle</span>
       </div>

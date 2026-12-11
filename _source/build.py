@@ -17,7 +17,7 @@ PIN = "https://thepinnacle.ink/articles"
 CSS_V = hashlib.md5(open("assets/style.css", "rb").read()).hexdigest()[:8]
 PAGES = {"home": "", "services": "services-1", "press": "press-release-services", "ghost": "ghostwriting",
          "c2c": "conference-to-content", "about": "about", "blog": "blog", "industries": "industries",
-         "monthly": "monthly-content"}
+         "monthly": "monthly-content", "pricing": "pricing"}
 PAGES.update({d["key"]: "industries/" + d["slug"] for d in INDUSTRIES})
 SAMPLES_ALL = json.load(open("samples.json"))
 PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SAMPLES_ALL})
@@ -30,7 +30,7 @@ PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SCRIPTS})
 MENU = [("press", "Press Releases"), ("ghost", "Ghostwriting"), ("c2c", "Conference to Content"),
         ("ind-realestate", "Real Estate and Listing Writing"), ("sponsored", "Sponsored Content"), ("newsletters", "Newsletters"), ("monthly", "Monthly Content Subscription"),
         ("videoscripts", "Video Scripts"), ("reputation", "Reputation Management"), ("websites", "Website Building")]
-NAV = [("about", "About"), ("blog", "Blog")]
+NAV = [("pricing", "Pricing"), ("about", "About"), ("blog", "Blog")]
 TOG = 'onclick="if(window.innerWidth<=960){event.preventDefault();var d=this.parentNode;var o=d.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)}"'
 
 
@@ -318,6 +318,7 @@ SERVICES = figure("arch", 1600, 700, True) + '''
 
   <div class="svc" id="real-estate"><div><h3>Architectural property narratives and listing descriptions</h3></div><div>
     <p>Architectural narratives, listing descriptions, property stories and community lifestyle pages for neighborhoods and developments. Many houses have a resort-like backyard and ocean views. The story behind a home is often what earns coverage from media outlets. A home with a story becomes a resume builder for the agent, and a written narrative that honors the architecture keeps the agent's name tied to the property long after it sells. My article for Inman Real Estate News explains the approach:</p>
+    <p class="price-note">Listing descriptions, agent bios and market updates start at $80 each. <a class="more" href="@pricing@">All pricing</a></p>
     ''' + clip("I", "Inman Real Estate News", "June 5, 2026 &middot; Luxury listing marketing and storytelling &middot; By Fritts Causby", "https://frittscausby.com/luxury-listings-lead-with-the-story/") + '''
     ''' + clip("P", "The Pinnacle", "Ray Kappe House: An $11.5M Architectural Landmark", PIN + "/landmark-ray-kappe-house-up-for-sale.html") + '''
     ''' + clip("P", "The Pinnacle", "Villa Maggio: Frank Sinatra&rsquo;s Last Intact Estate", PIN + "/villa-maggio-frank-sinatra-last-intact-estate.html") + '''
@@ -451,7 +452,7 @@ C2C = figure("c2c", 1600, 700, True) + '''
   <div class="svc"><div><h3>Why it works</h3></div><p>Content produced from a conference carries two advantages that content produced from a brief does not. The ideas are already vetted by people the audience respects, and the writing has the specificity that only comes from the room. A reader who missed the event sees what mattered, and a reader who attended sees the firm doing something useful with the material.</p></div>
   <div class="svc"><div><h3>Who it suits</h3></div><p>Law firms with client-facing seminars, legal CLEs and bar conferences. Real estate brokerages with annual company meetings, agent training weeks and industry events. Business associations and chambers of commerce with speaker series and member conferences. Any organization whose calendar includes events worth attending.</p></div>
   <div class="svc"><div><h3>Experience</h3></div><p>I have attended legal conferences and client seminars for a regional law firm with offices across the Carolinas since 2021, and produced articles, posts and summary pieces from recordings of panels, keynotes and roundtables. Travel is handled at cost and discussed in advance.</p></div>
-  <div class="svc"><div><h3>Pricing</h3></div><p>Scope depends on the length of the event, the number of pieces and the publication schedule, so each event is quoted individually.</p></div>
+  <div class="svc"><div><h3>Pricing</h3></div><div><p>Articles start at $250 each. In-person attendance is $100 for events in the greater Wilmington, NC area and $400 for events outside it, with travel expenses handled at cost and discussed in advance. The number of articles depends on the length of the event and the publication schedule.</p><p><a class="more" href="@pricing@">All pricing</a></p></div></div>
 </div>
 <p><a class="more" href="@post:how-to-repurpose-content-from-seminars-and-conferences@">Related: How to Repurpose Content from Seminars and Conferences</a></p>
 ''' + cta("To discuss an upcoming event", "Share the dates, the location and the sessions, and I will put together a quote.")
@@ -546,6 +547,7 @@ def related(posts, here):
         for q in posts) + "</div></div>")
 
 
+
 # ---------------------------------------------------------------- WRITE
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -565,6 +567,7 @@ write("", page("home", "Content Writing and Ghostwriting | Copacetic Marketing",
                HOME_TOP, HOME.replace("@BLOGCARDS@", cards(POSTS[:4], "")).replace("@HOMESVC@", home_services("")), og_image="arch"))
 for key, title, desc, top, main, og in SPECS:
     write(PAGES[key], page(key, title, desc, top, main, og_image=og))
+
 
 IND_TOP = header_block("Industries", "Industries", "Every industry needs content development and distribution. The pages cover the events that earn coverage, the services that fit and the rules that apply.")
 IND = '<div class="svc-list">' + "".join(
@@ -732,6 +735,28 @@ with open(f"{OUT}/404.html", "w") as f:
     f.write(page("home", "Page not found | Copacetic Marketing", "This page could not be found.",
                  header_block("404", "Page not found", "The page may have moved."),
                  '<p>Try the <a href="/">home page</a>, the <a href="/services-1/">services</a> or the <a href="/blog/">blog</a>.</p>').replace('href="./"', 'href="/"'))
+
+
+# ---------------------------------------------------------------- PRICING PAGE
+_SV = {d["key"]: d for d in SVC_NEW}
+PRICING_ROWS = [
+    ("press", "Press releases and media outreach", [("Release only", "Starting at $300", "A finished release, ready to send."), ("Release plus outreach", "Starting at $900", "Release, targeted media list, personal pitches and a coverage report."), ("Monthly plan", "Per-release pricing", "For regular announcements, with a discount and a three-month minimum.")]),
+    ("ghost", "Ghostwriting", [("Single article", "Starting at $350", ""), ("Monthly package", "Starting at $900", "")]),
+    ("ind-realestate", "Real estate and listing writing", [("Listing description", "Starting at $80", ""), ("Agent bio", "Starting at $80", ""), ("Market update", "Starting at $80", "")]),
+    ("c2c", "Conference to Content", [("Articles", "Starting at $250 per article", ""), ("Attendance, greater Wilmington, NC", "$100", ""), ("Attendance, outside the Wilmington area", "$400", "Travel expenses at cost, discussed in advance.")]),
+    ("sponsored", "Sponsored content", _SV["sponsored"]["prices"]),
+    ("newsletters", "Newsletters", _SV["newsletters"]["prices"]),
+    ("monthly", "Monthly Content Subscription", [("Monthly article", "$99 per month", "Three-month minimum."), ("Local market add-on", "$50 per month", "A custom paragraph on the local market in each article.")]),
+    ("videoscripts", "Video scripts", _SV["videoscripts"]["prices"]),
+    ("reputation", "Reputation management", _SV["reputation"]["prices"]),
+    ("websites", "Website building", _SV["websites"]["prices"]),
+]
+PRICING_MAIN = '<p class="lead-in">Prices below are starting points. Each project begins with a short call and a written proposal that sets the scope and the price, and every piece includes up to four edits.</p>' + "".join(
+    f'<h2>{h}</h2>' + price_grid(cards) + f'<p><a class="more" href="@{k}@">Details</a></p>' for k, h, cards in PRICING_ROWS
+) + '<div class="newsletter-band"><h2>Have a project in mind?</h2><p>To discuss scope and pricing, get in touch at @CONTACT@.</p><a href="@MAIL@" class="btn-primary">Contact &rarr;</a></div>'
+write(PAGES["pricing"], page("pricing", "Pricing | Copacetic Marketing",
+      "Starting prices for press releases, ghostwriting, listing descriptions, Conference to Content, newsletters, video scripts, reputation management and websites.",
+      header_block("Pricing", "Pricing", "Starting prices for every service, in one place."), PRICING_MAIN))
 
 if not PREVIEW:
     with open(f"{OUT}/CNAME", "w") as f:

@@ -20,6 +20,7 @@ PAGES = {"home": "", "services": "services-1", "press": "press-release-services"
          "monthly": "monthly-content", "pricing": "pricing"}
 PAGES.update({d["key"]: "industries/" + d["slug"] for d in INDUSTRIES})
 SAMPLES_ALL = json.load(open("samples.json"))
+PAGES["samples"] = "samples"
 PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SAMPLES_ALL})
 IND_MENU = [(d["key"], d["label"]) for d in INDUSTRIES]
 SVC_NEW = json.load(open("services_new.json"))
@@ -30,7 +31,7 @@ PAGES.update({"smp-" + a["slug"]: "samples/" + a["slug"] for a in SCRIPTS})
 MENU = [("press", "Press Releases"), ("ghost", "Ghostwriting"), ("c2c", "Conference to Content"),
         ("ind-realestate", "Real Estate and Listing Writing"), ("sponsored", "Sponsored Content"), ("newsletters", "Newsletters"), ("monthly", "Monthly Content Subscription"),
         ("videoscripts", "Video Scripts"), ("reputation", "Reputation Management"), ("websites", "Website Building")]
-NAV = [("pricing", "Pricing"), ("about", "About"), ("blog", "Blog")]
+NAV = [("samples", "Samples"), ("pricing", "Pricing"), ("about", "About"), ("blog", "Blog")]
 TOG = 'onclick="if(window.innerWidth<=960){event.preventDefault();var d=this.parentNode;var o=d.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)}"'
 
 
@@ -264,6 +265,10 @@ HOME = '''
   <p class="lede">Marketing is the engine that grows a business and content is the fuel. With content development and distribution services, Copacetic Marketing drives business forward.</p>
   <div class="actions"><a class="btn-primary" href="@MAIL@">Contact &rarr;</a><a class="btn-ghost" href="@services@">View services</a></div>
 </div>
+
+<h2>Featured work</h2>
+@FEATURED@
+<p><a class="more" href="@samples@">All samples</a></p>
 
 <h2>Services</h2>
 @HOMESVC@
@@ -562,12 +567,61 @@ def write(path, text):
         f.write(text)
 
 
+
+# ---------------------------------------------------------------- SAMPLES HUB
+FC_BASE = FC.rstrip("/")
+EXT = {
+    "inman": (FC_BASE + "/luxury-listings-lead-with-the-story/", "Luxury Listings Lead with the Story", "Published in Inman Real Estate News. Why the history and lifestyle of a trophy home sell it better than a list of features."),
+    "maggio": ("https://thepinnacle.ink/articles/villa-maggio-frank-sinatra-last-intact-estate.html", "Villa Maggio: Frank Sinatra's Last Intact Estate", "A property narrative for a celebrity estate listed with Berkshire Hathaway HomeServices California Properties."),
+    "leslie": ("https://thepinnacle.ink/articles/lady-leslie-s-montecito-estate-now-for-sale.html", "Lady Leslie's Montecito Estate", "A Montecito estate told through the life of its philanthropist former owner."),
+    "stocks": ("https://thepinnacle.ink/articles/stocks-vs-real-estate.html", "Stocks vs. Real Estate: How to Evaluate an Asset Before You Buy", "Personal finance from The Pinnacle, comparing how to value a house and a stock."),
+}
+_SM = {a["slug"]: a for a in SAMPLES_ALL}
+_SM.update({a["slug"]: dict(a, note="A relocation video script for an employer and a brokerage.") for a in SCRIPTS})
+
+
+def s_item(ref):
+    if ref in EXT:
+        u, t, n = EXT[ref]
+        return f'<a class="svc" href="{u}"><div><h3>{t}</h3></div><p>{n}</p></a>'
+    a = _SM[ref]
+    return f'<a class="svc" href="@smp-{ref}@"><div><h3>{a["title"]}</h3></div><p>{a["note"]}</p></a>'
+
+
+SAMPLE_GROUPS = [
+    ("Real estate and luxury property", ["inman", "maggio", "leslie", "four-questions-for-first-time-buyers", "the-benefits-of-renovation-loans"]),
+    ("Mortgage and personal finance", ["stocks", "strategies-for-saving-money-when-refinancing", "six-ways-bad-credit-can-ruin-your-life", "proven-techniques-for-protecting-your-identity"]),
+    ("Insurance", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-insurance"]),
+    ("Travel and hospitality", ["bandon-dunes-elevating-the-guys-trip"]),
+    ("Artists and galleries", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-arts"]),
+    ("Retirement communities", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-retirement"]),
+    ("Home services", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-hvac"]),
+    ("Restaurants and food", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-restaurants"]),
+    ("Press releases for nonprofits and charity events", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "ind-nonprofits"]),
+    ("Brand campaigns", [s["slug"] for s in SAMPLES_ALL if s.get("back") == "newsletters"]),
+    ("Video scripts", [a["slug"] for a in SCRIPTS]),
+]
+_used = {r for _, rs in SAMPLE_GROUPS for r in rs}
+_left = [s["slug"] for s in SAMPLES_ALL if s["slug"] not in _used]
+if _left:
+    SAMPLE_GROUPS.append(("More samples", _left))
+
+SAMPLES_MAIN = '<p class="lead-in">A selection of published articles, ghostwritten pieces, press releases and scripts. Client names have been removed from ghostwritten work. For legal writing, see <a href="@ind-law@">law firms</a> and the <a href="@blog@">blog</a>.</p>' + "".join(
+    f'<h2>{h}</h2><div class="svc-list">' + "".join(s_item(r) for r in rs) + "</div>" for h, rs in SAMPLE_GROUPS if rs
+) + cta("To discuss a project", "Share the news, the audience and the timing, and I will reply with a scope and a price.")
+
+FEATURED_HTML = '<div class="svc-list">' + "".join(s_item(r) for r in ["inman", "maggio", "bandon-dunes-elevating-the-guys-trip", "freedom-fluidity-and-flow-gayle-tustin"]) + "</div>"
+
 write("", page("home", "Content Writing and Ghostwriting | Copacetic Marketing",
                "Press release writing, media outreach, ghostwriting and marketing content for law firms, real estate professionals and businesses nationwide.",
-               HOME_TOP, HOME.replace("@BLOGCARDS@", cards(POSTS[:4], "")).replace("@HOMESVC@", home_services("")), og_image="arch"))
+               HOME_TOP, HOME.replace("@FEATURED@", FEATURED_HTML).replace("@BLOGCARDS@", cards(POSTS[:4], "")).replace("@HOMESVC@", home_services("")), og_image="arch"))
 for key, title, desc, top, main, og in SPECS:
     write(PAGES[key], page(key, title, desc, top, main, og_image=og))
 
+
+write("samples", page("samples", "Writing Samples | Copacetic Marketing",
+                      "Writing samples from Copacetic Marketing: luxury real estate, mortgage, insurance, travel, arts, retirement, home services, nonprofit press releases and video scripts.",
+                      header_block("Samples", "Writing samples", "Published articles, ghostwritten pieces, press releases and scripts, by industry."), SAMPLES_MAIN, og_image="arch"))
 
 IND_TOP = header_block("Industries", "Industries", "Every industry needs content development and distribution. The pages cover the events that earn coverage, the services that fit and the rules that apply.")
 IND = '<div class="svc-list">' + "".join(

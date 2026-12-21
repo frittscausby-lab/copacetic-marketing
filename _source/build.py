@@ -390,8 +390,8 @@ PRESS = '''
 
 <h2>Pricing</h2>
 <div class="price-grid">
-  <div class="price-card"><h3>Release only</h3><div class="price">Starting at $300</div><p>A finished release, ready to send.</p></div>
-  <div class="price-card"><h3>Release plus outreach</h3><div class="price">Starting at $900</div><p>Release, targeted media list, personal pitches and a coverage report.</p></div>
+  <div class="price-card"><h3>Release only</h3><div class="price">Starting at $175</div><p>A finished release, ready to send.</p></div>
+  <div class="price-card"><h3>Release plus outreach</h3><div class="price">Starting at $450</div><p>Release, targeted media list, personal pitches and a coverage report.</p></div>
   <div class="price-card"><h3>Monthly plan</h3><div class="price">Per-release pricing</div><p>For regular announcements, with a discount and a three-month minimum.</p></div>
 </div>
 
@@ -438,7 +438,7 @@ GHOST = '''
 <h2>Pricing</h2>
 <div class="price-grid">
   <div class="price-card"><h3>Single article</h3><div class="price">Starting at $350</div></div>
-  <div class="price-card"><h3>Monthly package</h3><div class="price">Starting at $900</div></div>
+  <div class="price-card"><h3>Monthly package</h3><div class="price">Starting at $600 per month</div><p>Two ghostwritten articles a month.</p></div>
 </div>
 
 <h2>Questions</h2>
@@ -802,8 +802,8 @@ with open(f"{OUT}/404.html", "w") as f:
 # ---------------------------------------------------------------- PRICING PAGE
 _SV = {d["key"]: d for d in SVC_NEW}
 PRICING_ROWS = [
-    ("press", "Press releases and media outreach", [("Release only", "Starting at $300", "A finished release, ready to send."), ("Release plus outreach", "Starting at $900", "Release, targeted media list, personal pitches and a coverage report."), ("Monthly plan", "Per-release pricing", "For regular announcements, with a discount and a three-month minimum.")]),
-    ("ghost", "Ghostwriting", [("Single article", "Starting at $350", ""), ("Monthly package", "Starting at $900", "")]),
+    ("press", "Press releases and media outreach", [("Release only", "Starting at $175", "A finished release, ready to send."), ("Release plus outreach", "Starting at $450", "Release, targeted media list, personal pitches and a coverage report."), ("Monthly plan", "Per-release pricing", "For regular announcements, with a discount and a three-month minimum.")]),
+    ("ghost", "Ghostwriting", [("Single article", "Starting at $350", ""), ("Monthly package", "Starting at $600 per month", "Two ghostwritten articles a month.")]),
     ("ind-realestate", "Real estate and listing writing", [("Listing description", "Starting at $80", ""), ("Agent bio", "Starting at $80", ""), ("Market update", "Starting at $80", "")]),
     ("c2c", "Conference to Content", [("Articles", "Starting at $250 per article", ""), ("Attendance, greater Wilmington, NC", "$100", ""), ("Attendance, outside the Wilmington area", "$400", "Travel expenses at cost, discussed in advance.")]),
     ("sponsored", "Sponsored content", _SV["sponsored"]["prices"]),
